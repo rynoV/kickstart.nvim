@@ -119,7 +119,7 @@ return {
       '<leader>ts',
       function()
         ---@diagnostic disable-next-line: missing-fields
-        require('calum.scratch') { ft = 'org' }
+        require 'calum.scratch' { ft = 'org' }
       end,
       desc = '[S]cratch Notes Buffer',
     },
@@ -128,7 +128,7 @@ return {
       function()
         -- Allows using <CR> to evaluate lua code
         ---@diagnostic disable-next-line: missing-fields
-        require('calum.scratch') { ft = 'lua' }
+        require 'calum.scratch' { ft = 'lua' }
       end,
       desc = '[S]cratch [E]val Buffer',
     },
@@ -529,7 +529,7 @@ return {
       },
     },
     words = {},
-    dashboard = { example = 'files' },
+    -- dashboard = { example = 'files' },
     input = {},
     scratch = {
       root = scratch_folder,
