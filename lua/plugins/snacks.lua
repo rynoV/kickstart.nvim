@@ -59,6 +59,7 @@ end
 
 local scratch_folder = vim.fn.stdpath 'data' .. '/scratch'
 local scratch_source = require 'calum.picker.source.scratch'
+local qflist_source = require 'calum.picker.source.qflist'
 
 ---@type LazyPluginSpec
 return {
@@ -268,7 +269,10 @@ return {
     {
       '<leader>sq',
       function()
-        Snacks.picker.qflist()
+        Snacks.picker.qflist {
+          finder = qflist_source.qflist,
+          confirm = qflist_source.confirm,
+        }
       end,
       desc = '[S]earch [Q]uickfix list',
     },
