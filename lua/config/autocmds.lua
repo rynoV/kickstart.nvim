@@ -17,9 +17,7 @@ local function is_emacs_window(win)
 end
 
 local function is_terminal_window(win)
-  return vim.api.nvim_win_is_valid(win)
-    and vim.api.nvim_win_get_config(win).relative == ''
-    and vim.bo[vim.api.nvim_win_get_buf(win)].buftype == 'terminal'
+  return vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_config(win).relative == '' and vim.bo[vim.api.nvim_win_get_buf(win)].buftype == 'terminal'
 end
 
 local function enter_emacs_window(win)
@@ -149,12 +147,20 @@ vim.api.nvim_create_autocmd('ColorScheme', {
   end,
 })
 
--- From :h vim.hl.on_yank()
+local hl_op_augroup = vim.api.nvim_create_augroup('calum-highlight-op', { clear = true })
+-- From :h vim.hl.hl_op()
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight on yank',
-  group = vim.api.nvim_create_augroup('calum-highlight-on-yank', { clear = true }),
+  group = hl_op_augroup,
   callback = function()
-    vim.highlight.on_yank { higroup = 'Search', timeout = 300 }
+    vim.hl.hl_op { higroup = 'Visual', timeout = 300 }
+  end,
+})
+vim.api.nvim_create_autocmd('TextPutPost', {
+  desc = 'Highlight on put',
+  group = hl_op_augroup,
+  callback = function()
+    vim.hl.hl_op { higroup = 'Visual', timeout = 300 }
   end,
 })
 
