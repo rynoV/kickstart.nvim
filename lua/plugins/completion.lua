@@ -29,31 +29,6 @@ return {
           end,
           desc = '[E]dit snippets',
         },
-        -- Note blink.cmp configures tab and shift-tab for this
-        {
-          '<C-l>',
-          function()
-            local luasnip = require 'luasnip'
-
-            if luasnip.expand_or_locally_jumpable() then
-              luasnip.expand_or_jump()
-            end
-          end,
-          desc = 'Expand or jump in snippet',
-          mode = { 'i', 's' },
-        },
-        {
-          '<C-h>',
-          function()
-            local luasnip = require 'luasnip'
-
-            if luasnip.locally_jumpable(-1) then
-              luasnip.jump(-1)
-            end
-          end,
-          desc = 'Jump back in snippet',
-          mode = { 'i', 's' },
-        },
       },
     },
   },
