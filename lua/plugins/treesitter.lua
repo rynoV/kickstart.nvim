@@ -164,6 +164,7 @@ return {
     keys = {
       { '<C-k>', '<cmd>Treewalker Up<cr>', silent = true, mode = { 'n', 'v' } },
       { '<C-j>', '<cmd>Treewalker Down<cr>', silent = true, mode = { 'n', 'v' } },
+      { '<C-h>', '<cmd>Treewalker Left<cr>', silent = true, mode = { 'n', 'v' } },
       { '<C-A-k>', '<cmd>Treewalker SwapUp<cr>', silent = true },
       { '<C-A-j>', '<cmd>Treewalker SwapDown<cr>', silent = true },
       { '<C-A-h>', '<cmd>Treewalker SwapLeft<cr>', silent = true },
