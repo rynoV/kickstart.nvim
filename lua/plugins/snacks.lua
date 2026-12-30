@@ -33,7 +33,8 @@ end
 -- to the top of the list, because I keep terminals in a separate tab and
 -- rarely want to open anything except other terminals in that tab.
 local function smart_from_context()
-  if vim.bo.buftype == 'terminal' then
+  local is_term = require('calum.tabs').buffer_is_terminal
+  if is_term(0) then
     local current_buf = vim.api.nvim_get_current_buf()
     Snacks.picker.smart {
       multi = {
@@ -41,7 +42,7 @@ local function smart_from_context()
           source = 'buffers',
           filter = {
             filter = function(item)
-              if item.buftype == 'terminal' and item.buf ~= current_buf then
+              if item.buf ~= current_buf and is_term(item.buf) then
                 item.score_add = (item.score_add or 0) + 1000
               end
               return true

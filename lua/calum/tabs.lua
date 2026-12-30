@@ -11,7 +11,8 @@ end
 local function buffer_is_terminal(buf)
   return vim.api.nvim_get_option_value('buftype', { buf = buf }) == 'terminal'
     -- We use this to filter out buffers that only have terminal
-    -- highlighting from `vim.api.nvim_open_term`
+    -- highlighting from `vim.api.nvim_open_term`, or are special terminals
+    -- like the guh plugin's buffers
     and vim.startswith(vim.api.nvim_buf_get_name(buf), 'term://')
 end
 
@@ -205,5 +206,7 @@ function M.open_for_file(path, is_diff)
     end
   end
 end
+
+M.buffer_is_terminal = buffer_is_terminal
 
 return M
