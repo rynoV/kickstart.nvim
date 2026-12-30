@@ -1,4 +1,5 @@
 return {
+  { 'rynoV/guh.nvim', branch = 'fix-session-restore-closes-tab' },
   {
     'NeogitOrg/neogit',
     dependencies = {
